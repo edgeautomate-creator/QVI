@@ -62,6 +62,7 @@ const data = { id, title: C.title, subject: C.subject || '', grade: C.grade, mod
 const pub = ({ id, type, q, choices, bank, of }) => ({ id, type, q, ...(choices && { choices }), ...(bank && { bank }), ...(of && { of }) });
 
 if (locked) {
+  if (!fs.existsSync(KEYS_FILE)) { console.error('error: no assets/keys.json yet. Ask the parent for the password and run scripts/set-password.mjs first (see SKILL.md).'); process.exit(1); }
   const keys = JSON.parse(fs.readFileSync(KEYS_FILE, 'utf8'));
   data.salt = Buffer.from(rand(16)).toString('hex');
   const answerKey = {};

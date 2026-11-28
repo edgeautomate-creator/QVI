@@ -73,6 +73,7 @@ For other grades, scale between these.
 
 ## 6. Build and publish
 
+0. Locked tests and Climb to 100 need `.claude/skills/teacher/assets/keys.json`. If it is missing (it may not be committed), ask the parent to type the password once, then run `TEACHER_PW='<typed value>' node .claude/skills/teacher/scripts/set-password.mjs` without echoing the value back. Pages built before keep their own lock.
 1. Write the content JSON to the scratchpad (format: `references/content-format.md`; examples in `examples/`).
 2. Build it:
    `node .claude/skills/teacher/scripts/build.mjs content.json out.html`
