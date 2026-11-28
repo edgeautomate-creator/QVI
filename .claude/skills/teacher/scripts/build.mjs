@@ -1,13 +1,16 @@
 // Build a /teacher page from a content JSON file.
-// Usage: node build.mjs content.json out.html
+// Usage: node build.mjs content.json out.html [--standalone]
+// --standalone writes a complete HTML document for hosting on any website (e.g. edgeautomate.co/teach).
 // See references/content-format.md for the JSON format.
 // For mode "test" and "climb" the answers are removed from the page: right/wrong is checked
 // against salted hashes, and the answer key + explanations are encrypted so only the
 // password (via assets/keys.json) can open them.
 import fs from 'node:fs';
+import path from 'node:path';
 import { subtle, b64, unb64, rand, sha, norm, KEYS_FILE, TEMPLATE } from './lib.mjs';
 
-const [src, out] = process.argv.slice(2);
+const args = process.argv.slice(2), standalone = args.includes('--standalone');
+const [src, out] = args.filter(a => !a.startsWith('--'));
 if (!src || !out) { console.error('Usage: node build.mjs content.json out.html'); process.exit(2); }
 const C = JSON.parse(fs.readFileSync(src, 'utf8'));
 const errors = [], warn = [];
@@ -92,5 +95,11 @@ html = html.replace('__TITLE__', () => escHtml(C.title)).replace('"__TEACHER_DAT
 if (locked) {
   for (const q of [...qs, ...xs]) if (q.explain && q.explain.length > 25 && html.includes(JSON.stringify(q.explain).slice(1, -1))) { console.error('error: an explanation leaked into the page'); process.exit(1); }
 }
+if (standalone) {
+  const cut = html.indexOf('<header');
+  html = '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="robots" content="noindex, nofollow">\n'
+    + html.slice(0, cut) + '</head>\n<body>\n' + html.slice(cut) + '\n</body>\n</html>\n';
+}
+fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
 fs.writeFileSync(out, html);
 console.log(`Built ${out}: mode=${C.mode}, ${qs.length} questions${xs.length ? ` + ${xs.length} climb extras` : ''}, ${(C.terms || []).length} terms${locked ? ', answer key locked' : ''}.`);

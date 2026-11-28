@@ -79,10 +79,16 @@ For other grades, scale between these.
 2. Build it:
    `node .claude/skills/teacher/scripts/build.mjs content.json out.html`
    Fix every `error:`. Fix `warning:` lines unless there is a good reason.
-3. Publish `out.html` with the Artifact tool (icon `school`). Use the title as the page name. Give the parent the link and a one-line summary (mode, grade, number of questions). Mention they can share the link with the kids from the page.
-4. To change a test, edit the JSON, rebuild to the same file, and republish the same file so the link stays the same.
+3. **Publish publicly at edgeautomate.co/teach** (the default, so anyone with the link can open it, no Claude account needed):
+   - The site is the `edgeautomate-creator/edgeautomate` repo. If it is not in this session, add it (add_repo) and clone it to `/home/user/edgeautomate`.
+   - Pick a short lowercase slug from the title (e.g. `mushroom-man`; add `-test`, `-climb`, `-study` or the kid's grade if one already exists; never overwrite a different page). Build straight into the site:
+     `node .claude/skills/teacher/scripts/build.mjs content.json /home/user/edgeautomate/teach/<slug>/index.html --standalone`
+   - Commit only `teach/<slug>/` on `main` and push. A GitHub Action uploads the site by FTP, usually within 1–2 minutes.
+   - Give the parent `https://edgeautomate.co/teach/<slug>/` and a one-line summary (mode, grade, number of items). Pages carry `noindex` so search engines skip them; anyone with the link can open them.
+   - Never put a kid's last name in a public page or slug.
+4. To change a page, edit the JSON, rebuild to the same path, commit and push: the link stays the same.
 
-Without the Artifact tool, give the parent the built `.html` file.
+If the site repo can't be reached, publish `out.html` (built without `--standalone`) with the Artifact tool (icon `school`) instead, and tell the parent that link is private until they share it from the page's Share menu.
 
 ## 7. The password (strict)
 
