@@ -83,8 +83,9 @@ For other grades, scale between these.
    - The site is the `edgeautomate-creator/edgeautomate` repo. If it is not in this session, add it (add_repo) and clone it to `/home/user/edgeautomate`.
    - Pick a short lowercase slug from the title (e.g. `mushroom-man`; add `-test`, `-climb`, `-study` or the kid's grade if one already exists; never overwrite a different page). Build straight into the site:
      `node .claude/skills/teacher/scripts/build.mjs content.json /home/user/edgeautomate/teach/<slug>/index.html --standalone`
-   - Commit only `teach/<slug>/` on `main` and push. A GitHub Action uploads the site by FTP, usually within 1–2 minutes.
-   - Give the parent `https://edgeautomate.co/teach/<slug>/` and a one-line summary (mode, grade, number of items). Pages carry `noindex` so search engines skip them; anyone with the link can open them.
+   - Refresh the home page that lists every page by kid: `node .claude/skills/teacher/scripts/update-index.mjs`
+   - Commit only `teach/<slug>/`, `teach/index.html` and `teach/pages.json` on `main` and push. A GitHub Action uploads the site by FTP, usually within 1–2 minutes.
+   - Give the parent `https://edgeautomate.co/teach/<slug>/` (and remind them the kids can always find everything at `https://edgeautomate.co/teach/`) and a one-line summary (mode, grade, number of items). Pages carry `noindex` so search engines skip them; anyone with the link can open them.
    - Never put a kid's last name in a public page or slug.
 4. To change a page, edit the JSON, rebuild to the same path, commit and push: the link stays the same.
 
