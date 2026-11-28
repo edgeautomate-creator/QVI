@@ -1,0 +1,18 @@
+{
+  "title": "Water Cycle Games",
+  "subject": "Science",
+  "grade": 3,
+  "mode": "games",
+  "terms": [
+    {"term": "evaporation", "clue": "Water turning into a gas when the sun heats it"},
+    {"term": "condensation", "clue": "Water vapor cooling into tiny drops"},
+    {"term": "precipitation", "clue": "Rain, snow, sleet or hail falling from clouds"},
+    {"term": "collection", "clue": "Water gathering in oceans, lakes and rivers"},
+    {"term": "vapor", "clue": "Water as an invisible gas"},
+    {"term": "cloud", "clue": "Many tiny water drops floating in the sky"},
+    {"term": "sun", "clue": "Gives the heat that powers the water cycle"},
+    {"term": "ocean", "clue": "Holds most of the water on Earth"},
+    {"term": "snow", "clue": "Frozen precipitation made of ice crystals"},
+    {"term": "runoff", "clue": "Rain water that flows over the ground into streams"}
+  ]
+}

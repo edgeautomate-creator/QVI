@@ -1,0 +1,31 @@
+{
+  "title": "Water Cycle Review",
+  "subject": "Science",
+  "grade": 3,
+  "mode": "study",
+  "terms": [
+    {"term": "evaporation", "clue": "Water turning into a gas when the sun heats it"},
+    {"term": "condensation", "clue": "Water vapor cooling into tiny drops"},
+    {"term": "precipitation", "clue": "Rain, snow, sleet or hail falling from clouds"},
+    {"term": "collection", "clue": "Water gathering in oceans, lakes and rivers"}
+  ],
+  "study": {
+    "intro": "Earth has the same water it had long ago. It just keeps moving in a big circle called the water cycle.",
+    "sections": [
+      {"h": "Step 1: Evaporation", "p": ["The sun shines on oceans, lakes and puddles. The heat turns some of the water into an invisible gas called water vapor.", "The water vapor floats up into the sky. You can't see it, but it is there."], "bullets": ["Heat makes evaporation happen faster.", "Puddles dry up because of evaporation."]},
+      {"h": "Step 2: Condensation", "p": ["High in the sky the air is cold. The water vapor cools down and turns back into tiny drops of water.", "Millions of tiny drops together make a cloud."], "bullets": ["Drops on a cold glass are condensation too."]},
+      {"h": "Step 3: Precipitation", "p": ["When the drops in a cloud join and get too heavy, they fall. Water falling from clouds is called precipitation.", "If it is cold, the water falls as snow, sleet or hail. If it is warm, it falls as rain."]},
+      {"h": "Step 4: Collection", "p": ["The water lands in oceans, lakes and rivers, or soaks into the ground. Then the sun heats it again, and the cycle starts over."]}
+    ],
+    "highlights": [
+      {"h": "Evaporation", "text": "Liquid to gas. The sun does it."},
+      {"h": "Condensation", "text": "Gas to liquid. Makes clouds."},
+      {"h": "Precipitation", "text": "Water falls: rain, snow, sleet, hail."},
+      {"h": "Collection", "text": "Water gathers, then it all starts again."}
+    ],
+    "quick": [
+      {"q": "Which step makes clouds?", "choices": ["Evaporation", "Condensation", "Collection"], "answer": "Condensation", "explain": "Water vapor cools into drops, and the drops make clouds."},
+      {"q": "What powers the water cycle?", "choices": ["The moon", "The sun", "The wind"], "answer": "The sun", "explain": "The sun's heat causes evaporation."}
+    ]
+  }
+}

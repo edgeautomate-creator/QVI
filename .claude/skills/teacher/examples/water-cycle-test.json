@@ -1,0 +1,21 @@
+{
+  "title": "Water Cycle Test",
+  "subject": "Science",
+  "grade": 3,
+  "mode": "test",
+  "banks": {
+    "A": ["evaporation", "condensation", "precipitation", "collection"]
+  },
+  "questions": [
+    {"type": "mc", "q": "What makes water in a lake turn into water vapor?", "choices": ["Heat from the sun", "Wind from the north", "Fish swimming", "Cold nights"], "answer": "Heat from the sun", "explain": "The sun warms the water until it turns into an invisible gas called water vapor."},
+    {"type": "mc", "q": "Clouds are made of...", "choices": ["Cotton", "Tiny drops of water", "Smoke", "Snowmen"], "answer": "Tiny drops of water", "explain": "When water vapor cools high in the sky, it turns into tiny drops that group together as clouds."},
+    {"type": "mc", "q": "Which one is NOT a kind of precipitation?", "choices": ["Rain", "Snow", "Hail", "Fog"], "answer": "Fog", "explain": "Precipitation is water that falls from clouds. Fog is a cloud near the ground; it does not fall."},
+    {"type": "mc", "q": "Where does most rain water end up?", "choices": ["Oceans, lakes and rivers", "Inside clouds forever", "On the moon", "In the sun"], "answer": "Oceans, lakes and rivers", "explain": "Rain collects in oceans, lakes, rivers and under the ground. This step is called collection."},
+    {"type": "bank", "bank": "A", "q": "When water vapor cools and turns into drops, it is called ___.", "answer": "condensation", "explain": "Condensation is gas turning back into liquid, like drops on a cold glass."},
+    {"type": "bank", "bank": "A", "q": "Water falling from clouds as rain or snow is called ___.", "answer": "precipitation", "explain": "Precipitation means any water that falls from the sky."},
+    {"type": "bank", "bank": "A", "q": "When the sun heats water and it rises as a gas, it is called ___.", "answer": "evaporation", "explain": "Evaporation is liquid water turning into water vapor."},
+    {"type": "fill", "q": "The water cycle is powered by the ___.", "answer": "sun", "accept": ["the sun"], "explain": "The sun's heat starts evaporation, which keeps the whole cycle moving."},
+    {"type": "fill", "q": "Water in the air that you cannot see is called water ___.", "answer": "vapor", "accept": ["vapour"], "explain": "Water vapor is water in its gas form."},
+    {"type": "mc", "q": "Why do drops form on the outside of a cold glass of lemonade?", "choices": ["The glass is leaking", "Water vapor in the air cools and condenses", "Lemonade is sweating", "Someone splashed it"], "answer": "Water vapor in the air cools and condenses", "explain": "This is condensation, the same thing that makes clouds."}
+  ]
+}
