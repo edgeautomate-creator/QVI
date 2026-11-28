@@ -66,7 +66,8 @@ For other grades, scale between these.
 
 ## 5. Games and study guide
 
-- **Games** need `terms`: 10–15 key words, each with a short kid-friendly clue. Single words work best (word search and crossword strip spaces). For grade 3 keep words ≤10 letters. All five games are on one page with tabs; set `games` only to limit them.
+- **Games** need `terms`: 10–15 key words, each with a short kid-friendly `clue` and a fill-in `sentence` from the material with `___` where the word goes (e.g. "Drops form on a cold glass because of ___."). The word search shows these sentences instead of a word list, so kids must work out each word before finding it. The sentence must not contain the answer word or an obvious form of it.
+- **Spelling lists**: set `"spelling": true` at the top level. Then the word search shows the plain word list instead of sentences. Single words work best (word search and crossword strip spaces). For grade 3 keep words ≤10 letters. All five games are on one page with tabs; set `games` only to limit them.
 - **Study guide**:
   - Part 1 is about 10 minutes of reading: roughly 800–900 words for grade 3, 1300–1500 for grade 6. Use sections with clear headings, short paragraphs, and a few bullets. Teach it, don't just list facts: use examples from a kid's life.
   - Part 2 is about 5 minutes: 4–8 `highlights` (the must-remember points), `terms` for flashcards, and 4–6 `quick` multiple-choice checks (answers shown right away).

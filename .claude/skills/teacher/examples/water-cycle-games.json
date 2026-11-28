@@ -4,15 +4,55 @@
   "grade": 3,
   "mode": "games",
   "terms": [
-    {"term": "evaporation", "clue": "Water turning into a gas when the sun heats it"},
-    {"term": "condensation", "clue": "Water vapor cooling into tiny drops"},
-    {"term": "precipitation", "clue": "Rain, snow, sleet or hail falling from clouds"},
-    {"term": "collection", "clue": "Water gathering in oceans, lakes and rivers"},
-    {"term": "vapor", "clue": "Water as an invisible gas"},
-    {"term": "cloud", "clue": "Many tiny water drops floating in the sky"},
-    {"term": "sun", "clue": "Gives the heat that powers the water cycle"},
-    {"term": "ocean", "clue": "Holds most of the water on Earth"},
-    {"term": "snow", "clue": "Frozen precipitation made of ice crystals"},
-    {"term": "runoff", "clue": "Rain water that flows over the ground into streams"}
+    {
+      "term": "evaporation",
+      "clue": "Water turning into a gas when the sun heats it",
+      "sentence": "When the sun heats a puddle, the water turns into a gas. This is called ___."
+    },
+    {
+      "term": "condensation",
+      "clue": "Water vapor cooling into tiny drops",
+      "sentence": "Drops form on a cold glass because of ___."
+    },
+    {
+      "term": "precipitation",
+      "clue": "Rain, snow, sleet or hail falling from clouds",
+      "sentence": "Rain, snow and hail are all kinds of ___."
+    },
+    {
+      "term": "collection",
+      "clue": "Water gathering in oceans, lakes and rivers",
+      "sentence": "Water gathering in oceans, lakes and rivers is called ___."
+    },
+    {
+      "term": "vapor",
+      "clue": "Water as an invisible gas",
+      "sentence": "Water as an invisible gas is called water ___."
+    },
+    {
+      "term": "cloud",
+      "clue": "Many tiny water drops floating in the sky",
+      "sentence": "Millions of tiny drops floating in the sky make a ___."
+    },
+    {
+      "term": "sun",
+      "clue": "Gives the heat that powers the water cycle",
+      "sentence": "The ___ gives the heat that powers the water cycle."
+    },
+    {
+      "term": "ocean",
+      "clue": "Holds most of the water on Earth",
+      "sentence": "Most of Earth's water is in the ___."
+    },
+    {
+      "term": "snow",
+      "clue": "Frozen precipitation made of ice crystals",
+      "sentence": "When it is very cold, precipitation falls as ___."
+    },
+    {
+      "term": "runoff",
+      "clue": "Rain water that flows over the ground into streams",
+      "sentence": "Rain that flows over the ground into streams is called ___."
+    }
   ]
 }

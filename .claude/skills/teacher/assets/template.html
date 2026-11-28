@@ -84,6 +84,10 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-of
 .ws button.found{background:color-mix(in srgb,var(--green) 30%,var(--bg))}
 .words{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 0;padding:0;list-style:none;font-weight:800}
 .words .got{text-decoration:line-through;color:var(--green)}
+.sents{margin:16px 0 0;padding-left:1.4em;display:grid;gap:10px}
+.sents li{padding-left:4px}
+.sents .fillin{color:var(--green);border-bottom:3px solid var(--green);padding:0 .2em}
+.sents li.got{color:var(--muted)}
 .xw{display:grid;grid-template-columns:repeat(var(--cols),var(--cs,32px));grid-auto-rows:var(--cs,32px);justify-content:center;margin:0 auto}
 .xc{position:relative;border:1.5px solid var(--ink);margin:-.75px;background:var(--bg)}
 .xc i{position:absolute;left:2px;top:0;font-size:10px;font-style:normal;line-height:1.1;font-weight:800;pointer-events:none}
@@ -260,7 +264,8 @@ function vClimbDone() {
 
 /* ---------- games ---------- */
 function makeSearch() {
-  const young = T.grade <= 3;
+  const young = T.grade <= 3, info = {};
+  T.terms.forEach(t => { const w = letters(t.term); if (!info[w]) info[w] = t; });
   let words = [...new Set(T.terms.map(t => letters(t.term)).filter(w => w.length >= 3 && w.length <= 13))];
   words = shuffle(words).slice(0, young ? 8 : 12).sort((a, b) => b.length - a.length);
   const dirs = young ? [[0, 1], [1, 0]] : T.grade <= 5 ? [[0, 1], [1, 0], [1, 1]] : [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0]];
@@ -273,7 +278,7 @@ function makeSearch() {
       for (let t = 0; t < 400 && !done; t++) {
         const [dr, dc] = pick(dirs), r0 = Math.floor(Math.random() * n), c0 = Math.floor(Math.random() * n), cells = [];
         for (let k = 0; k < w.length; k++) { const r = r0 + dr * k, c = c0 + dc * k; if (r < 0 || c < 0 || r >= n || c >= n || (g[r][c] && g[r][c] !== w[k])) break; cells.push([r, c]); }
-        if (cells.length === w.length) { cells.forEach(([r, c], k) => g[r][c] = w[k]); placed.push({w, cells}); done = true; }
+        if (cells.length === w.length) { cells.forEach(([r, c], k) => g[r][c] = w[k]); placed.push({w, cells, t: info[w]}); done = true; }
       }
       if (!done) { ok = false; break; }
     }
@@ -285,7 +290,15 @@ function makeSearch() {
 function vSearch() {
   const found = new Set(G.found.flatMap(i => G.placed[i].cells.map(c => c.join(','))));
   const sel = G.sel ? G.sel.join(',') : '';
-  return `<p class="muted">Tap the first letter of a word, then the last letter.</p><div class="ws" style="--n:${G.n}">${G.g.map((row, r) => row.map((ch, c) => `<button data-act="ws" data-r="${r}" data-c="${c}" class="${found.has(r + ',' + c) ? 'found' : ''}${sel === r + ',' + c ? ' sel' : ''}">${ch}</button>`).join('')).join('')}</div><ul class="words">${G.placed.map((p, i) => `<li class="${G.found.includes(i) ? 'got' : ''}">${p.w}</li>`).join('')}</ul>${G.found.length === G.placed.length ? '<div class="fb ok"><b>You found them all!</b></div>' : ''}`;
+  const grid = `<div class="ws" style="--n:${G.n}">${G.g.map((row, r) => row.map((ch, c) => `<button data-act="ws" data-r="${r}" data-c="${c}" class="${found.has(r + ',' + c) ? 'found' : ''}${sel === r + ',' + c ? ' sel' : ''}">${ch}</button>`).join('')).join('')}</div>`;
+  const all = G.found.length === G.placed.length ? '<div class="fb ok"><b>You found them all!</b></div>' : '';
+  if (T.spelling) return `<p class="muted">Tap the first letter of a word, then the last letter.</p>${grid}<ul class="words">${G.placed.map((p, i) => `<li class="${G.found.includes(i) ? 'got' : ''}">${p.w}</li>`).join('')}</ul>${all}`;
+  const sent = (p, got) => {
+    const word = got ? `<b class="fillin got">${esc(p.t.term)}</b>` : '<span class="blank">&nbsp;</span>';
+    const s = p.t.sentence || (p.t.clue + ': ___');
+    return /_{3,}/.test(s) ? esc(s).replace(/_{3,}/, word) : esc(s) + ' ' + word;
+  };
+  return `<p class="muted">Read each sentence and figure out the missing word. Then find it in the puzzle: tap its first letter, then its last letter.</p><p class="muted">Found ${G.found.length} of ${G.placed.length}</p>${grid}<ol class="sents">${G.placed.map((p, i) => `<li class="${G.found.includes(i) ? 'got' : ''}">${sent(p, G.found.includes(i))}</li>`).join('')}</ol>${all}`;
 }
 function tapSearch(r, c) {
   if (!G.sel) { G.sel = [r, c]; return; }

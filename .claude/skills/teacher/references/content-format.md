@@ -14,7 +14,8 @@ One JSON file per page. `scripts/build.mjs` checks it and turns it into the page
 | `questions` | practice, test, climb | Array of questions (climb: exactly 20) |
 | `extra` | climb | Round-2 pool, ~30 questions |
 | `banks` | if any `bank` questions | `{ "A": ["word", ...] }` |
-| `terms` | games, study | `[{ "term": "vapor", "clue": "Water as an invisible gas" }]` |
+| `terms` | games, study | `[{ "term": "vapor", "clue": "Water as an invisible gas", "sentence": "Water as an invisible gas is called water ___." }]` (`sentence` is used by the word search; falls back to the clue) |
+| `spelling` | no | `true` for spelling lists: word search shows the plain word list |
 | `games` | no | Limit games: any of `wordsearch`, `crossword`, `match`, `scramble`, `memory` |
 | `climb` | no | `{ "step": 4, "target": 100, "maxExtra": 30 }` (these are the defaults) |
 | `study` | study | See below |

@@ -58,7 +58,7 @@ warn.forEach(w => console.warn('warning:', w));
 if (errors.length) { errors.forEach(e => console.error('error:', e)); process.exit(1); }
 
 const id = (C.id || C.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40)) + '-' + Buffer.from(rand(3)).toString('hex');
-const data = { id, title: C.title, subject: C.subject || '', grade: C.grade, mode: C.mode, student: C.student || '', banks, terms: C.terms || [], games: C.games || [], climb: C.climb || {}, study: C.study || null };
+const data = { id, title: C.title, subject: C.subject || '', grade: C.grade, mode: C.mode, student: C.student || '', spelling: !!C.spelling, banks, terms: C.terms || [], games: C.games || [], climb: C.climb || {}, study: C.study || null };
 const pub = ({ id, type, q, choices, bank, of }) => ({ id, type, q, ...(choices && { choices }), ...(bank && { bank }), ...(of && { of }) });
 
 if (locked) {
