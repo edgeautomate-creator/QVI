@@ -86,7 +86,9 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-of
 .words .got{text-decoration:line-through;color:var(--green)}
 .sents{margin:16px 0 0;padding-left:1.4em;display:grid;gap:10px}
 .sents li{padding-left:4px}
-.sents .fillin{color:var(--green);border-bottom:3px solid var(--green);padding:0 .2em}
+.sents input.wsin{display:inline-block;max-width:100%;font:700 17px Nunito,sans-serif;padding:2px 6px;margin:2px 0;border:0;border-bottom:3px solid var(--blue);border-radius:6px 6px 0 0;background:var(--card);color:var(--ink)}
+.sents input.wsin.ok{border-color:var(--green);background:var(--okbg);color:var(--green)}
+.wsc{font-weight:800;color:var(--blue);margin:0 0 10px}
 .sents li.got{color:var(--muted)}
 .xw{display:grid;grid-template-columns:repeat(var(--cols),var(--cs,32px));grid-auto-rows:var(--cs,32px);justify-content:center;margin:0 auto}
 .xc{position:relative;border:1.5px solid var(--ink);margin:-.75px;background:var(--bg)}
@@ -293,12 +295,18 @@ function vSearch() {
   const grid = `<div class="ws" style="--n:${G.n}">${G.g.map((row, r) => row.map((ch, c) => `<button data-act="ws" data-r="${r}" data-c="${c}" class="${found.has(r + ',' + c) ? 'found' : ''}${sel === r + ',' + c ? ' sel' : ''}">${ch}</button>`).join('')).join('')}</div>`;
   const all = G.found.length === G.placed.length ? '<div class="fb ok"><b>You found them all!</b></div>' : '';
   if (T.spelling) return `<p class="muted">Tap the first letter of a word, then the last letter.</p>${grid}<ul class="words">${G.placed.map((p, i) => `<li class="${G.found.includes(i) ? 'got' : ''}">${p.w}</li>`).join('')}</ul>${all}`;
-  const sent = (p, got) => {
-    const word = got ? `<b class="fillin got">${esc(p.t.term)}</b>` : '<span class="blank">&nbsp;</span>';
+  G.typed = G.typed || {};
+  const sent = (p, i) => {
+    const v = G.typed[i] || '', ok = letters(v) === p.w;
+    const word = `<input class="wsin${ok ? ' ok' : ''}" data-wi="${i}" value="${esc(v)}" style="width:${p.t.term.length + 2}ch" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="Missing word ${i + 1}">`;
     const s = p.t.sentence || (p.t.clue + ': ___');
     return /_{3,}/.test(s) ? esc(s).replace(/_{3,}/, word) : esc(s) + ' ' + word;
   };
-  return `<p class="muted">Read each sentence and figure out the missing word. Then find it in the puzzle: tap its first letter, then its last letter.</p><p class="muted">Found ${G.found.length} of ${G.placed.length}</p>${grid}<ol class="sents">${G.placed.map((p, i) => `<li class="${G.found.includes(i) ? 'got' : ''}">${sent(p, G.found.includes(i))}</li>`).join('')}</ol>${all}`;
+  return `<p class="muted">Type the missing word in each sentence. A right answer turns green. Then find the word in the puzzle: tap its first letter, then its last letter.</p><p class="wsc" id="wsc">${wsCount()}</p>${grid}<ol class="sents">${G.placed.map((p, i) => `<li class="${G.found.includes(i) ? 'got' : ''}">${sent(p, i)}</li>`).join('')}</ol>${all}`;
+}
+function wsCount() {
+  const typed = T.spelling ? 0 : G.placed.filter((p, i) => letters(G.typed?.[i] || '') === p.w).length;
+  return T.spelling ? `Found ${G.found.length} of ${G.placed.length}` : `Typed ${typed} of ${G.placed.length} right. Found ${G.found.length} of ${G.placed.length} in the puzzle.`;
 }
 function tapSearch(r, c) {
   if (!G.sel) { G.sel = [r, c]; return; }
@@ -306,7 +314,7 @@ function tapSearch(r, c) {
   const dr = Math.sign(r - r0), dc = Math.sign(c - c0), len = Math.max(Math.abs(r - r0), Math.abs(c - c0)) + 1;
   if (len < 2 || !(r === r0 || c === c0 || Math.abs(r - r0) === Math.abs(c - c0))) return;
   const key = Array.from({length: len}, (_, k) => (r0 + dr * k) + ',' + (c0 + dc * k));
-  G.placed.forEach((p, i) => { const pk = p.cells.map(x => x.join(',')); if (!G.found.includes(i) && (pk.join() === key.join() || pk.join() === [...key].reverse().join())) G.found.push(i); });
+  G.placed.forEach((p, i) => { const pk = p.cells.map(x => x.join(',')); if (!G.found.includes(i) && (pk.join() === key.join() || pk.join() === [...key].reverse().join())) { G.found.push(i); G.typed = G.typed || {}; if (letters(G.typed[i] || '') !== p.w) G.typed[i] = p.t ? p.t.term : p.w; } });
 }
 function makeCross() {
   const seen = new Set();
@@ -458,6 +466,12 @@ app.addEventListener('input', e => {
   const t = e.target;
   if (t.id === 'name') { S.name = t.value; save(); }
   else if (t.id === 'fill') { const q = curQ(); S.ans[q.id] = t.value; S.confirm = false; const bl = document.getElementById('blank'); if (bl) bl.textContent = t.value || ' '; const go = document.getElementById('go'); if (go && (T.mode === 'practice' || S.view === 'climb')) go.disabled = !t.value.trim(); save(); }
+  else if (t.dataset.wi != null && G && G.kind === 'wordsearch') {
+    const i = +t.dataset.wi; G.typed[i] = t.value;
+    const ok = letters(t.value) === G.placed[i].w; t.classList.toggle('ok', ok);
+    const c = document.getElementById('wsc'); if (c) c.textContent = wsCount();
+    if (ok) { const ins = [...app.querySelectorAll('.wsin')], nx = ins.slice(ins.indexOf(t) + 1).find(x => !x.classList.contains('ok')); if (nx && t.value.length >= G.placed[i].t.term.length) nx.focus(); }
+  }
   else if (t.dataset.r != null && G && G.kind === 'crossword') {
     const r = +t.dataset.r, c = +t.dataset.c, ch = letters(t.value).slice(-1);
     t.value = ch; G.fill[r + ',' + c] = ch; delete G.marks[r + ',' + c]; t.parentNode.classList.remove('ok', 'no');
@@ -472,6 +486,7 @@ app.addEventListener('focusin', e => {
 });
 app.addEventListener('keydown', e => {
   const t = e.target;
+  if (e.key === 'Enter' && t.classList?.contains('wsin')) { e.preventDefault(); const ins = [...app.querySelectorAll('.wsin')]; (ins[ins.indexOf(t) + 1] || t).focus(); }
   if (e.key === 'Enter' && (t.id === 'fill' || t.id === 'sg')) { e.preventDefault(); (document.getElementById('go') || app.querySelector('[data-act="scheck"]'))?.click(); }
   if (e.key === 'Backspace' && t.dataset?.r != null && !t.value && G?.kind === 'crossword') { const [dr, dc] = G.dir ? [1, 0] : [0, 1]; xFocus(+t.dataset.r - dr, +t.dataset.c - dc); }
 });
