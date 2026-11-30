@@ -21,6 +21,8 @@ When this skill starts, before anything else, ask (use AskUserQuestion when it i
 2. **Who is it for?** Ask the kid's age or grade every time (the parent has an 8-year-old in 3rd grade and an 11-year-old in 6th grade, but that changes; always confirm). Optionally the kid's name, to print on the page.
 3. **The material**: ask them to paste text or send photos, if they haven't yet. **Or a book title** (a new exam from a book, no photos needed): ask which chapters it should cover (whole book, or e.g. "chapters 1–8" so kids mid-book don't get spoilers).
 
+4. **How hard?** *Standard* (the grade table below) or *Challenge* (much harder, the default for this parent's 6th grader): mostly analysis and reasoning instead of recall. Ask about point of view, foils, irony, symbols, theme, character motivation and change, cause and effect, order of events, and vocabulary in context. Use more typed fill-ins with no choices, and wrong choices that are all believable and about the same length as the right one.
+
 Skip any question the user already answered in their message. If one batch of material should become pages for both kids, make one page per kid, each pitched at that kid's grade.
 
 ## 2. Read the material
