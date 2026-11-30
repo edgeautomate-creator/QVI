@@ -19,7 +19,7 @@ When this skill starts, before anything else, ask (use AskUserQuestion when it i
    - **Games**: word search, crossword, matching, word scramble, memory.
    - **Study guide / review**: about 10 minutes of reading, then about 5 minutes of highlights, flashcards and a quick check.
 2. **Who is it for?** Ask the kid's age or grade every time (the parent has an 8-year-old in 3rd grade and an 11-year-old in 6th grade, but that changes; always confirm). Optionally the kid's name, to print on the page.
-3. **The material**: ask them to paste text or send photos, if they haven't yet.
+3. **The material**: ask them to paste text or send photos, if they haven't yet. **Or a book title** (a new exam from a book, no photos needed): ask which chapters it should cover (whole book, or e.g. "chapters 1–8" so kids mid-book don't get spoilers).
 
 Skip any question the user already answered in their message. If one batch of material should become pages for both kids, make one page per kid, each pitched at that kid's grade.
 
@@ -29,6 +29,13 @@ Skip any question the user already answered in their message. If one batch of ma
 - Use only facts from the material. You may add widely known background a teacher would add (e.g. "the sun is a star") only when it makes a question clearer, never as the tested fact.
 - If the material includes its own questions or a worksheet, test the same skills, and keep the teacher's vocabulary and spelling of terms.
 - Notice the subject. Spelling lists → fill-in and scramble; vocabulary → matching and word bank; math → multiple choice with worked-out explanations and numeric fill-ins; Spanish or another language → keep accents (answers ignore accents and capitals when graded).
+
+**Exam from a book title (no photos):**
+- Write from what you reliably know of that book: plot, characters, setting, conflict, symbols, themes, important vocabulary. Stay within the chapters asked for.
+- Only test facts you are sure of. Skip exact quotes, minor names and chapter-specific details you're unsure of; ask about the main events, why characters act, how they change, and what the story means instead.
+- If you don't know the book well enough for a full exam, say so and ask for photos or a summary.
+- Tell the parent the exam was written from the book itself, and to let you know if anything doesn't match what the class covered.
+- Never copy long passages from the book; a short phrase is enough.
 
 ## 3. Write the questions
 
